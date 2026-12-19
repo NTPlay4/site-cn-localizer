@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>站点汉化助手 · 词库设置</title>
+    <style>
+      :root {
+        --bg: #12161c;
+        --panel: #1b212a;
+        --border: #2d3743;
+        --amber: #f4a340;
+        --teal: #37c2a3;
+        --text: #e8edf2;
+        --muted: #8d9aa8;
+        --font: "Noto Sans SC", "PingFang SC", "Microsoft YaHei", "Source Han Sans SC", sans-serif;
+        --mono: "JetBrains Mono", "Cascadia Code", "Noto Sans Mono CJK SC", monospace;
+      }
+      * { box-sizing: border-box; }
+      body {
+        margin: 0;
+        min-height: 100vh;
+        color: var(--text);
+        font-family: var(--font);
+        background:
+          repeating-linear-gradient(90deg, rgba(244, 163, 64, 0.022) 0 1px, transparent 1px 48px),
+          var(--bg);
+      }
+      .wrap { max-width: 980px; margin: 0 auto; padding: 44px 40px 64px 96px; position: relative; }
+      .rail {
+        position: fixed; left: 0; top: 0; bottom: 0; width: 52px;
+        border-right: 1px solid var(--border);
+        background: linear-gradient(180deg, rgba(244, 163, 64, 0.12), transparent 60%);
+      }
+      .rail span {
+        position: absolute; top: 52px; left: 14px;
+        writing-mode: vertical-rl; letter-spacing: 0.5em;
+        font-family: var(--mono); font-size: 10px; color: var(--amber);
+      }
+      .brand { display: inline-grid; place-items: center; width: 38px; height: 38px; border: 1px solid var(--amber); color: var(--amber); font-family: var(--mono); font-size: 18px; font-weight: 700; }
+      h1 { display: inline-block; margin: 0 0 0 14px; font-size: 20px; letter-spacing: 0.05em; vertical-align: middle; }
+      .sub { margin: 12px 0 30px; color: var(--muted); font-size: 12px; font-family: var(--mono); }
+      .grid { display: grid; grid-template-columns: 7fr 5fr; gap: 18px; align-items: start; }
+      .panel { border: 1px solid var(--border); background: var(--panel); padding: 18px 18px 20px; }
+      .panel.secondary { transform: translateY(22px); }
+      .panel h2 { margin: 0 0 4px; font-size: 13px; letter-spacing: 0.06em; }
+      .panel h2::before { content: ""; display: inline-block; width: 8px; height: 8px; margin-right: 9px; background: var(--amber); }
+      .hint { margin: 0 0 14px; color: var(--muted); font-size: 11px; line-height: 1.7; }
+      textarea {
+        width: 100%; min-height: 250px; resize: vertical;
+        padding: 12px; color: var(--text); background: #0e1217;
+        border: 1px solid var(--border); border-left: 2px solid var(--amber);
+        font-family: var(--mono); font-size: 11px; line-height: 1.6;
+      }
+      textarea:focus { outline: none; border-color: var(--teal); border-left-color: var(--teal); }
+      .small { min-height: 128px; }
+      .bar { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
+      button {
+        display: inline-flex; align-items: center; gap: 6px;
+        padding: 8px 12px; cursor: pointer; font-family: var(--font); font-size: 11px;
+        color: var(--text); background: transparent; border: 1px solid var(--border);
+        transition: border-color 140ms ease, color 140ms ease;
+      }
+      button:hover { border-color: var(--amber); color: var(--amber); }
+      button.primary { border-color: var(--teal); color: var(--teal); }
+      button svg { width: 13px; height: 13px; }
+      .order { margin-top: 20px; padding: 12px 14px; border: 1px dashed var(--border); font-family: var(--mono); font-size: 10px; line-height: 1.9; color: var(--muted); }
+      .order b { color: var(--amber); font-weight: 500; }
+      .msg { min-height: 18px; margin-top: 16px; font-family: var(--mono); font-size: 11px; color: var(--teal); }
+      .msg.error { color: #f08a72; }
+      input[type="file"] { display: none; }
+      .cdn { margin-top: 22px; }
+      .cdn input[type="url"], .cdn input[type="number"] {
+        padding: 8px 10px; color: var(--text); background: #0e1217;
+        border: 1px solid var(--border); font-family: var(--mono); font-size: 11px; outline: none;
+      }
+      .cdn input[type="url"] { width: 100%; }
+      .cdn input[type="url"]:focus, .cdn input[type="number"]:focus { border-color: var(--teal); }
+      .cdn .row { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; margin-top: 8px; }
+      .cdn label { font-size: 11px; color: var(--muted); font-family: var(--mono); }
+      .cdn meta { color: var(--amber); }
+    </style>
+  </head>
+  <body>
+    <div class="rail"><span>词库配置</span></div>
+    <div class="wrap">
+      <div class="brand">汉</div>
+      <h1>站点汉化助手</h1>
+      <div class="sub">CUSTOM DICTIONARY / IGNORE RULES</div>
+
+      <div class="grid">
+        <section class="panel">
+          <h2>自定义词库</h2>
+          <p class="hint">JSON 对象格式：<code>"原文": "译文"</code>。优先级高于内置词典与 CDN 词库，可覆盖任意站点的词条；需要限定元素范围时可加入 <code>bindings</code>（示例见下方占位文字）。</p>
+          <textarea id="dict-json" spellcheck="false" placeholder='{
+  "Download": "下载",
+  "bindings": [
+    {
+      "selector": "button, [role=\"button\"]",
+      "dictionary": { "Free": "免费" }
+    }
+  ]
+}'></textarea>
+          <div class="bar">
+            <button class="primary" id="save" type="button">保存词库</button>
+            <button id="export" type="button">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M4 21h16"/></svg>
+              导出 JSON
+            </button>
+            <button id="import" type="button">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 15V3"/><path d="m7 8 5-5 5 5"/><path d="M4 21h16"/></svg>
+              导入 JSON
+            </button>
+            <button id="reset" type="button">恢复默认</button>
+            <input type="file" id="file" accept="application/json,.json" />
+          </div>
+        </section>
+
+        <section class="panel secondary">
+          <h2>忽略区域</h2>
+          <p class="hint">每行一个 CSS 选择器。命中元素的文本与属性将不被翻译，适合排除用户名、模型名等自定义内容。</p>
+          <textarea id="ignore-list" class="small" spellcheck="false" placeholder='[class*="my-custom-area"]
+#user-bio'></textarea>
+          <div class="order">
+            查词顺序<br />
+            高优先级词库覆盖低优先级：<b>自定义 → CDN → 内置</b><br />
+            同一词库内：<b>元素绑定命中的词条</b>优先于全局词条；<br />
+            绑定词条只在选择器匹配的元素/容器内生效，不会按全局词条翻译到其它位置。<br />
+            仅改写文本节点与 aria-label / placeholder / title 属性。
+          </div>
+          <div class="bar"><button class="primary" id="save-ignore" type="button">保存忽略规则</button></div>
+        </section>
+      </div>
+
+      <section class="panel cdn">
+        <h2>CDN 翻译库自动更新</h2>
+        <p class="hint">填入词库 JSON 的直链，插件会定期拉取并按版本缓存到本地。词库优先级低于自定义词库、高于内置词条。留空则不使用。</p>
+        <input type="url" id="remote-url" spellcheck="false" placeholder="https://example.com/dictionary.json" />
+        <div class="row">
+          <label><input type="checkbox" id="remote-auto" /> 自动更新</label>
+          <label>间隔（分钟）<input type="number" id="remote-interval" min="30" max="10080" step="30" style="width:90px" /></label>
+          <button class="primary" id="remote-save" type="button">保存设置</button>
+          <button id="remote-update" type="button">立即更新</button>
+          <button id="remote-clear" type="button" class="danger">清除缓存</button>
+        </div>
+        <div class="order" id="remote-status">缓存状态：读取中…</div>
+      </section>
+
+      <div class="msg" id="msg"></div>
+    </div>
+    <script src="../core/namespace.js"></script>
+    <script src="../core/dictionary.js"></script>
+    <script src="options.js"></script>
+  </body>
+</html>

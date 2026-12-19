@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>站点汉化助手 · 采集对照表</title>
+    <style>
+      :root {
+        --bg: #12161c; --panel: #1b212a; --border: #2d3743;
+        --amber: #f4a340; --teal: #37c2a3; --text: #e8edf2; --muted: #8d9aa8;
+        --font: "Noto Sans SC", "PingFang SC", "Microsoft YaHei", "Source Han Sans SC", sans-serif;
+        --mono: "JetBrains Mono", "Cascadia Code", "Noto Sans Mono CJK SC", monospace;
+      }
+      * { box-sizing: border-box; }
+      body {
+        margin: 0; min-height: 100vh; color: var(--text); font-family: var(--font);
+        background: repeating-linear-gradient(90deg, rgba(244,163,64,.022) 0 1px, transparent 1px 48px), var(--bg);
+      }
+      .rail { position: fixed; left: 0; top: 0; bottom: 0; width: 52px; border-right: 1px solid var(--border); background: linear-gradient(180deg, rgba(244,163,64,.12), transparent 60%); }
+      .rail span { position: absolute; top: 52px; left: 14px; writing-mode: vertical-rl; letter-spacing: .5em; font-family: var(--mono); font-size: 10px; color: var(--amber); }
+      .wrap { max-width: 1120px; margin: 0 auto; padding: 40px 40px 64px 96px; }
+      .brand { display: inline-grid; place-items: center; width: 38px; height: 38px; border: 1px solid var(--amber); color: var(--amber); font-family: var(--mono); font-size: 18px; font-weight: 700; }
+      h1 { display: inline-block; margin: 0 0 0 14px; font-size: 20px; letter-spacing: .05em; vertical-align: middle; }
+      .sub { margin: 12px 0 22px; color: var(--muted); font-size: 12px; font-family: var(--mono); }
+      .toolbar { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-bottom: 16px; }
+      button {
+        display: inline-flex; align-items: center; gap: 6px; padding: 8px 12px; cursor: pointer;
+        font-family: var(--font); font-size: 11px; color: var(--text);
+        background: transparent; border: 1px solid var(--border); transition: border-color 140ms, color 140ms;
+      }
+      button:hover { border-color: var(--amber); color: var(--amber); }
+      button.primary { border-color: var(--teal); color: var(--teal); }
+      button.danger:hover { border-color: #f08a72; color: #f08a72; }
+      input[type="search"], input[type="text"] {
+        padding: 8px 10px; color: var(--text); background: #0e1217; border: 1px solid var(--border);
+        font-family: var(--mono); font-size: 11px; outline: none;
+      }
+      input[type="search"]:focus, input[type="text"]:focus { border-color: var(--teal); }
+      input[type="file"] { display: none; }
+      .stats { font-family: var(--mono); font-size: 11px; color: var(--muted); margin-left: auto; }
+      .stats b { color: var(--teal); font-weight: 600; }
+      .table-wrap { border: 1px solid var(--border); background: var(--panel); }
+      table { width: 100%; border-collapse: collapse; font-size: 12px; }
+      th, td { padding: 9px 10px; text-align: left; border-bottom: 1px solid var(--border); vertical-align: middle; }
+      th { position: sticky; top: 0; background: #151a21; color: var(--muted); font-weight: 500; font-size: 11px; letter-spacing: .04em; z-index: 1; }
+      td.en { font-family: var(--mono); font-size: 11px; word-break: break-word; max-width: 340px; }
+      td.meta { font-family: var(--mono); font-size: 10px; color: var(--muted); white-space: nowrap; }
+      td.zh input { width: 100%; padding: 6px 8px; color: var(--text); background: #0e1217; border: 1px solid var(--border); font-family: var(--font); font-size: 12px; outline: none; }
+      td.zh input:focus { border-color: var(--teal); }
+      tr.done td.zh input { border-color: rgba(55,194,163,.5); }
+      tr.filtered { display: none; }
+      .msg { min-height: 18px; margin-top: 14px; font-family: var(--mono); font-size: 11px; color: var(--teal); }
+      .msg.error { color: #f08a72; }
+      .empty { padding: 40px; text-align: center; color: var(--muted); font-size: 12px; }
+      select { padding: 7px 9px; color: var(--text); background: #0e1217; border: 1px solid var(--border); font-family: var(--font); font-size: 11px; outline: none; }
+    </style>
+  </head>
+  <body>
+    <div class="rail"><span>采集对照表</span></div>
+    <div class="wrap">
+      <div class="brand">汉</div>
+      <h1>采集对照表</h1>
+      <div class="sub">BROWSE → AUTO CAPTURE → TRANSLATE → IMPORT / EXPORT</div>
+
+      <div class="toolbar">
+        <button id="refresh" type="button">刷新列表</button>
+        <button id="save" class="primary" type="button">保存译文</button>
+        <button id="apply" type="button">应用到词库</button>
+        <button id="export-json" type="button">导出词库 JSON</button>
+        <button id="export-csv" type="button">导出对照表 CSV</button>
+        <button id="import" type="button">导入对照表</button>
+        <button id="clear" class="danger" type="button">清空采集</button>
+        <input type="file" id="file" accept=".json,.csv,application/json,text/csv" />
+        <input type="search" id="filter" placeholder="筛选英文或译文…" />
+        <select id="status-filter">
+          <option value="all">全部状态</option>
+          <option value="todo">待翻译</option>
+          <option value="done">已翻译</option>
+        </select>
+        <span class="stats" id="stats">加载中…</span>
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th style="width:36%">英文原文</th><th>中文译文</th><th style="width:22%">来源</th><th style="width:8%">次数</th></tr>
+          </thead>
+          <tbody id="rows"></tbody>
+        </table>
+        <div class="empty" id="empty" style="display:none">还没有采集到文本。请打开 civitai.red 或 www.nexusmods.com 浏览页面，文本会自动记录到此处。</div>
+      </div>
+
+      <div class="msg" id="msg"></div>
+    </div>
+    <script src="collector.js"></script>
+  </body>
+</html>

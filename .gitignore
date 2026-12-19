@@ -1,0 +1,6 @@
+# CRX 自签名私钥：仅本地保留，不提交仓库
+scripts/pack-key.pem
+
+# 临时构建产物
+build/
+*.log

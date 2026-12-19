@@ -1,0 +1,30 @@
+{
+  "version": "2026-12-19",
+  "dictionary": {
+    "Save image to collection": "保存图片到合集",
+    "Add to wishlist": "加入愿望单",
+    "Unfollow": "取消关注"
+  },
+  "attributes": {
+    "Search category": "搜索分类",
+    "Song options": "歌曲选项"
+  },
+  "regex": [
+    { "pattern": "(\\d+) reactions", "replacement": "$1 次互动" }
+  ],
+  "bindings": [
+    {
+      "selector": "button, [role=\"button\"]",
+      "dictionary": {
+        "Free": "免费",
+        "Preview": "预览"
+      },
+      "attributes": {
+        "More options": "更多选项"
+      },
+      "regex": [
+        { "pattern": "Badge (\\d+)", "replacement": "徽章 $1" }
+      ]
+    }
+  ]
+}

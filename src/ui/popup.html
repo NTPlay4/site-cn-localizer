@@ -1,0 +1,170 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>站点汉化助手</title>
+    <style>
+      :root {
+        --bg: #12161c;
+        --panel: #1b212a;
+        --border: #2d3743;
+        --amber: #f4a340;
+        --teal: #37c2a3;
+        --text: #e8edf2;
+        --muted: #8d9aa8;
+        --font: "Noto Sans SC", "PingFang SC", "Microsoft YaHei", "Source Han Sans SC", sans-serif;
+        --mono: "JetBrains Mono", "Cascadia Code", "Noto Sans Mono CJK SC", monospace;
+      }
+      * { box-sizing: border-box; }
+      body {
+        width: 340px;
+        margin: 0;
+        color: var(--text);
+        font-family: var(--font);
+        background:
+          repeating-linear-gradient(135deg, rgba(244, 163, 64, 0.025) 0 2px, transparent 2px 14px),
+          var(--bg);
+      }
+      .shell { display: flex; min-height: 268px; }
+      .rail {
+        width: 34px;
+        flex: none;
+        border-right: 1px solid var(--border);
+        background: linear-gradient(180deg, rgba(244, 163, 64, 0.14), transparent 55%);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        position: relative;
+      }
+      .rail span {
+        writing-mode: vertical-rl;
+        letter-spacing: 0.42em;
+        font-family: var(--mono);
+        font-size: 10px;
+        color: var(--amber);
+      }
+      .rail::after {
+        content: "";
+        position: absolute;
+        bottom: 18px;
+        left: 50%;
+        width: 3px;
+        height: 3px;
+        margin-left: -1px;
+        background: var(--teal);
+        border-radius: 50%;
+      }
+      main { flex: 1; padding: 18px 18px 14px; }
+      header { display: flex; align-items: flex-start; justify-content: space-between; gap: 10px; }
+      h1 { margin: 0; font-size: 16px; letter-spacing: 0.04em; }
+      .sub { margin-top: 5px; font-size: 11px; color: var(--muted); }
+      .brand {
+        width: 30px; height: 30px; flex: none;
+        display: grid; place-items: center;
+        border: 1px solid var(--amber);
+        color: var(--amber);
+        font-family: var(--mono);
+        font-size: 15px;
+        font-weight: 700;
+      }
+      .status {
+        margin: 16px 0 10px;
+        padding: 9px 11px;
+        border: 1px solid var(--border);
+        border-left: 3px solid var(--amber);
+        background: var(--panel);
+        font-size: 11px;
+        line-height: 1.6;
+      }
+      .status b { color: var(--teal); font-family: var(--mono); font-weight: 600; }
+      .row {
+        display: flex; align-items: center; justify-content: space-between;
+        padding: 10px 2px;
+        border-bottom: 1px dashed var(--border);
+      }
+      .row .label { font-size: 12px; }
+      .row .host { display: block; margin-top: 3px; font-size: 10px; color: var(--muted); font-family: var(--mono); }
+      .switch { position: relative; width: 38px; height: 20px; flex: none; }
+      .switch input { opacity: 0; width: 0; height: 0; }
+      .track {
+        position: absolute; inset: 0; cursor: pointer;
+        background: #333c47; border: 1px solid var(--border);
+        transition: background 160ms ease, border-color 160ms ease;
+      }
+      .track::before {
+        content: ""; position: absolute; top: 3px; left: 3px;
+        width: 12px; height: 12px; background: var(--muted);
+        transition: transform 160ms ease, background 160ms ease;
+      }
+      .switch input:checked + .track { background: rgba(55, 194, 163, 0.18); border-color: var(--teal); }
+      .switch input:checked + .track::before { transform: translateX(18px); background: var(--teal); }
+      .actions { display: flex; gap: 8px; margin-top: 16px; }
+      button {
+        flex: 1; display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+        padding: 8px 6px; font-family: var(--font); font-size: 11px; cursor: pointer;
+        color: var(--text); background: transparent; border: 1px solid var(--border);
+        transition: border-color 140ms ease, color 140ms ease;
+      }
+      button:hover { border-color: var(--amber); color: var(--amber); }
+      button svg { width: 13px; height: 13px; }
+      .foot { margin-top: 10px; font-size: 10px; color: var(--muted); font-family: var(--mono); }
+    </style>
+  </head>
+  <body>
+    <div class="shell">
+      <div class="rail"><span>汉化助手</span></div>
+      <main>
+        <header>
+          <div>
+            <h1>站点汉化助手</h1>
+            <div class="sub">界面词条本地替换 · 不改动页面结构</div>
+          </div>
+          <div class="brand">汉</div>
+        </header>
+
+        <div class="status" id="status">正在读取当前页面状态…</div>
+
+        <div class="row">
+          <div class="label">Civitai 汉化<span class="host">civitai.red</span></div>
+          <label class="switch"><input type="checkbox" id="site-civitai" /><span class="track"></span></label>
+        </div>
+        <div class="row">
+          <div class="label">Nexus Mods 汉化<span class="host">www.nexusmods.com</span></div>
+          <label class="switch"><input type="checkbox" id="site-nexusmods" /><span class="track"></span></label>
+        </div>
+        <div class="row">
+          <div class="label">自动采集界面文本<span class="host">供后期整理汉化</span></div>
+          <label class="switch"><input type="checkbox" id="collect" /><span class="track"></span></label>
+        </div>
+        <div class="row">
+          <div class="label">跳过词库已有词条<span class="host">已收录的文本不再重复采集</span></div>
+          <label class="switch"><input type="checkbox" id="collect-skip-known" /><span class="track"></span></label>
+        </div>
+
+        <div class="actions">
+          <button id="retranslate" type="button">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M20 11a8 8 0 1 0-2.3 5.7"/><path d="M20 4v7h-7"/></svg>
+            重新翻译
+          </button>
+          <button id="open-options" type="button">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.9l.1.1-2.8 2.8-.1-.1a1.7 1.7 0 0 0-1.9-.3 1.7 1.7 0 0 0-1 1.6v.2h-4v-.2a1.7 1.7 0 0 0-1-1.6 1.7 1.7 0 0 0-1.9.3l-.1.1L4.2 17l.1-.1a1.7 1.7 0 0 0 .3-1.9 1.7 1.7 0 0 0-1.6-1H3v-4h.2a1.7 1.7 0 0 0 1.6-1 1.7 1.7 0 0 0-.3-1.9L4.2 7 7 4.2l.1.1a1.7 1.7 0 0 0 1.9.3A1.7 1.7 0 0 0 10 3V3h4v.2a1.7 1.7 0 0 0 1 1.6 1.7 1.7 0 0 0 1.9-.3l.1-.1L19.8 7l-.1.1a1.7 1.7 0 0 0-.3 1.9 1.7 1.7 0 0 0 1.6 1h.2v4h-.2a1.7 1.7 0 0 0-1.6 1z"/></svg>
+            词库设置
+          </button>
+        </div>
+        <div class="actions">
+          <button id="open-collector" type="button">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 3v18h18"/><path d="m7 14 4-4 3 3 5-6"/></svg>
+            采集对照表
+          </button>
+          <button id="collect-now" type="button">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M4 21h16"/></svg>
+            采集本页
+          </button>
+        </div>
+        <div class="foot" id="foot">—</div>
+      </main>
+    </div>
+    <script src="popup.js"></script>
+  </body>
+</html>
