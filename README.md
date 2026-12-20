@@ -14,6 +14,7 @@
 ```
 
 - 不新增、删除、替换 DOM 节点，避免破坏站点的前端框架渲染。
+- civitai.red 图片卡片：把链接内的 `<img>` 设为不可拖拽、外层 `<a href>` 设为可拖拽，可直接把图片拖到标签栏或新窗口打开；仅在该站启用，并随动态插入的节点自动生效。
 - 元素绑定词库：容易与用户内容重名的短词和标签词（如 `Free`、`Model`、`Pop`、`cat`）绑定到按钮、链接导航、标签页、菜单、徽章、选项等界面元素，只在其选择器匹配的元素/容器内翻译，普通正文里的同名英文保持原样。
 - 防二次翻译：记录已写出的译文并跳过自身产生的 DOM 变更；译文不会再次作为原文查词，也不会被采集模块当作新原文。
 - 页面框架把英文写回后，变动监听会重新翻译。
@@ -104,8 +105,8 @@ node scripts/pack.js
 
 在 `release/` 生成两个发布包：
 
-- `site-cn-localizer-0.7.1.zip`：解压后可用「加载已解压的扩展程序」安装
-- `site-cn-localizer-0.7.1.crx`：自签名 CRX3，可拖入浏览器扩展页面安装
+- `site-cn-localizer-0.7.2.zip`：解压后可用「加载已解压的扩展程序」安装
+- `site-cn-localizer-0.7.2.crx`：自签名 CRX3，可拖入浏览器扩展页面安装
 - `site-cn-localizer-comparison-filled.csv`：从实际采集表整理的中英对照表（已汉化项填好译文，用户内容标注为跳过），可通过「导入对照表」导入或留档。
 - `dictionary-template.json`：CDN 翻译库文件格式模板。
 
@@ -125,6 +126,7 @@ src/
     storage.js                设置与词库存储
     matcher.js                URL → 站点 / 页面类型
     dictionary.js             词典合并与查词
+    link-drag.js              civitai 图片按链接拖动（拖到新窗口/标签栏）
     translator.js             DOM 遍历、属性翻译与变动监听
     collector.js              界面文本自动采集
     remote.js                 CDN 翻译库解析与缓存

@@ -29,8 +29,8 @@ function collect(dir, prefix, out) {
   fs.readdirSync(dir, { withFileTypes: true }).forEach((entry) => {
     const full = path.join(dir, entry.name);
     const name = prefix ? prefix + '/' + entry.name : entry.name;
+    if (name === 'release' || name === 'scripts' || name === 'tests' || name === '.git' || name === '.gitignore') return;
     if (entry.isDirectory()) {
-      if (name === 'release' || name === 'scripts' || name === 'tests') return;
       collect(full, name, out);
     } else if (entry.isFile()) {
       out.push({ name: name, data: fs.readFileSync(full) });

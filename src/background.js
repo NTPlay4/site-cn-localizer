@@ -10,6 +10,7 @@ const CONTENT_FILES = [
   'src/locales/bindings.js',
   'src/core/matcher.js',
   'src/core/dictionary.js',
+  'src/core/link-drag.js',
   'src/core/translator.js',
   'src/core/collector.js',
   'src/core/remote.js',

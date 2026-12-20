@@ -156,6 +156,7 @@ vm.createContext(sandbox);
   'src/locales/bindings.js',
   'src/core/matcher.js',
   'src/core/dictionary.js',
+  'src/core/link-drag.js',
   'src/core/translator.js',
 ].forEach(function (file) {
   vm.runInContext(fs.readFileSync(path.join(root, file), 'utf8'), sandbox, { filename: file });
@@ -245,5 +246,23 @@ pTranslator.run();
 assert.strictEqual(attrInput.getAttribute('placeholder'), 'Qux');
 assert.strictEqual(zedText.nodeValue, 'Qux');
 assert.strictEqual(clonedText.nodeValue, 'Qux');
+
+// civitai 图片卡片：链接内的图片不可拖拽，外层链接可拖拽；非链接图片不受影响
+const cardImg = makeElement('img', { src: 'https://image.civitai.com/card.jpeg' });
+const cardLink = makeElement('a', { href: '/images/152170130' }, [cardImg]);
+const plainImg = makeElement('img', { src: 'https://image.civitai.com/plain.jpeg' });
+pageRoot.children.push(cardLink, plainImg);
+[cardLink, plainImg].forEach(function (el) {
+  el.parentElement = pageRoot;
+  linkDoc(el);
+});
+const linkFix = new S.LinkDragFix(S.match('https://civitai.red/images'));
+linkFix.start();
+assert.strictEqual(cardImg.getAttribute('draggable'), 'false', '链接内图片应设为不可拖拽');
+assert.strictEqual(cardLink.getAttribute('draggable'), 'true', '外层链接应可拖拽');
+assert.strictEqual(plainImg.getAttribute('draggable'), null, '非链接图片不应被改动');
+const nexusLinkFix = new S.LinkDragFix(S.match('https://www.nexusmods.com/mods/skyrimspecialedition/12345'));
+nexusLinkFix.start();
+assert.strictEqual(plainImg.getAttribute('draggable'), null, '非 civitai 站点不应启用');
 
 console.log('translator tests passed');

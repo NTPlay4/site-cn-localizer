@@ -27,6 +27,13 @@
   collector.start();
   translator.start();
 
+  // civitai 图片卡片：让图片随外层链接一起被拖动，便于拖到标签栏/新窗口打开
+  if (S.LinkDragFix) {
+    const linkDrag = new S.LinkDragFix(ctx);
+    linkDrag.start();
+    S.linkDrag = linkDrag;
+  }
+
   chrome.storage.onChanged.addListener(function (changes) {
     if (!changes.enabled && !changes.sites && !changes.customDict && !changes.customIgnore && !changes.collect && !changes.collectSkipKnown && !changes.remoteDict) return;
     Promise.all([S.getSettings(), S.getRemoteDict()]).then(function (results) {
