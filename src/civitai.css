@@ -1,4 +1,10 @@
-/* civitai.red 广告位：按外层容器整体隐藏，不依赖内部广告内容 */
-.ad-r21 {
+/* civitai.red 广告位：站点构建会更换 .ad-rXX 后缀，按 class 前缀整体隐藏，不依赖内部广告内容 */
+[class^="ad-r"],
+[class*=" ad-r"] {
+  display: none !important;
+}
+
+/* 广告位配套的「Close ad」按钮：广告隐藏后一并隐藏 */
+div.relative:has(> [class^="ad-r"], > [class*=" ad-r"]) > button {
   display: none !important;
 }

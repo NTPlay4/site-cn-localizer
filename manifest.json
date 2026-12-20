@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
   "name": "站点汉化助手 · Civitai / Nexus Mods",
-  "version": "0.7.3",
+  "version": "0.7.4",
   "description": "将 civitai.red 与 www.nexusmods.com 的界面文案翻译为简体中文，支持自定义词库。",
   "permissions": ["storage", "activeTab", "scripting", "alarms"],
   "host_permissions": ["*://civitai.red/*", "*://www.nexusmods.com/*"],
