@@ -1,0 +1,4 @@
+/* civitai.red 广告位：按外层容器整体隐藏，不依赖内部广告内容 */
+.ad-r21 {
+  display: none !important;
+}

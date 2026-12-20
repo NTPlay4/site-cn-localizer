@@ -35,6 +35,11 @@ function injectOpenTabs() {
   chrome.tabs.query({ url: TARGET_URLS }, function (tabs) {
     tabs.forEach(function (tab) {
       chrome.scripting
+        .insertCSS({ target: { tabId: tab.id }, files: ['src/civitai.css'] })
+        .catch(function () {
+          // CSS may be unavailable; manifest injection still applies on reload
+        });
+      chrome.scripting
         .executeScript({ target: { tabId: tab.id }, files: CONTENT_FILES })
         .catch(function () {
           // tabs may be unavailable; manifest injection still applies on reload
